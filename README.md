@@ -1,5 +1,11 @@
 # Lentera Labirin — the Lantern Maze
 
+[![make.fun · best-maze-game-20261212-1200](https://make.fun/badge/best-maze-game-20261212-1200.svg)](https://make.fun/bounty/best-maze-game-20261212-1200?utm_source=github&utm_medium=readme&utm_campaign=best-maze-game-20261212-1200)
+[![rank](https://make.fun/badge/best-maze-game-20261212-1200/thepik261/makefun-maze-game-20261212/rank.svg)](https://make.fun/bounty/best-maze-game-20261212-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-maze-game-20261212-1200)
+[![reward](https://make.fun/badge/best-maze-game-20261212-1200/thepik261/makefun-maze-game-20261212/reward.svg)](https://make.fun/bounty/best-maze-game-20261212-1200?utm_source=github&utm_medium=readme&utm_campaign=best-maze-game-20261212-1200)
+
+Entered in the [make.fun best maze game bounty](https://make.fun/bounty/best-maze-game-20261212-1200).
+
 A complete, original maze game that plays offline in a desktop browser.
 You are the lantern-bearer in a dusk hedge maze: find the brass keys hidden
 in the dead ends, watch your map fill in as you explore, dodge the shadow
