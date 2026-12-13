@@ -15,6 +15,23 @@ const ctx = canvas.getContext('2d');
 const toastEl = document.getElementById('toast');
 let toastTimer = 0;
 
+/** Best time per level, kept across visits (guarded: storage may be off). */
+function loadBest() {
+  try {
+    return JSON.parse(localStorage.getItem('lentera-best') || '{}') || {};
+  } catch {
+    return {};
+  }
+}
+
+function saveBest(best) {
+  try {
+    localStorage.setItem('lentera-best', JSON.stringify(best));
+  } catch {
+    /* private mode: best times simply do not persist */
+  }
+}
+
 function toast(message) {
   toastEl.textContent = message;
   toastEl.classList.add('show');
@@ -45,7 +62,7 @@ class LanternMaze {
       level: Math.max(1, parseInt(params.get('level') || '1', 10) || 1),
       seedWord: params.get('seed') || freshSeedWord(makeRng(String(Date.now()))),
       clock: 0,
-      best: {},
+      best: loadBest(),
       particles: new ParticleField(LAYOUT.width, LAYOUT.height),
       muted: false,
     };
@@ -378,7 +395,11 @@ class LanternMaze {
     s.score = s.starsGot * 150 + s.hearts * 200 + timeBonus + s.level * 100;
     s.rating = s.time <= s.par ? 3 : s.time <= s.par * 1.45 ? 2 : 1;
     const best = s.best[s.level];
-    if (!best || s.time < best.time) s.best[s.level] = { time: s.time, steps: s.steps };
+    s.newBest = !best || s.time < best.time;
+    if (s.newBest) {
+      s.best[s.level] = { time: s.time, steps: s.steps };
+      saveBest(s.best);
+    }
     const view = mazeView(s);
     s.particles.burst(view.x + (s.exit.x + 0.5) * view.cell, view.y + (s.exit.y + 0.5) * view.cell,
       { colour: '#ffd98a', count: 70, speed: 210, life: 1.3, size: 3.2 });

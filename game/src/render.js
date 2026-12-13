@@ -590,7 +590,7 @@ function drawOverlay(ctx, state, time) {
   ctx.save();
   ctx.textAlign = 'center';
   if (state.screen === 'title') {
-    const card = panelCard(ctx, 640, 470);
+    const card = panelCard(ctx, 680, 530);
     ctx.fillStyle = GOLD;
     ctx.font = '700 52px Georgia, serif';
     ctx.fillText('LENTERA LABIRIN', card.cx, card.y + 78);
@@ -605,36 +605,46 @@ function drawOverlay(ctx, state, time) {
       '⏱  Every run is timed and every step counted.',
       '👁  Shadow sentries patrol; a touch costs a heart and +5s.',
       '★  Stars and oil flasks hide in the dead ends.',
+      '🏮  Endless seeded levels: mazes grow to 35×23, keys to three,',
+      '      sentries to five — and the lantern oil runs thinner.',
+      '🏅  Beat par for a gold lantern; best times are kept per level.',
     ];
-    lines.forEach((line, i) => ctx.fillText(line, card.cx, card.y + 162 + i * 34));
+    lines.forEach((line, i) => ctx.fillText(line, card.cx, card.y + 158 + i * 32));
     ctx.fillStyle = '#aebcf2';
     ctx.font = '17px Georgia, serif';
-    ctx.fillText('Move: WASD / arrow keys, or click a corridor to walk there', card.cx, card.y + 352);
-    ctx.fillText('Shift dash · H hint (+3s) · P pause · M sound · R restart', card.cx, card.y + 380);
+    ctx.fillText('Move: WASD / arrow keys, or click a corridor to walk there', card.cx, card.y + 428);
+    ctx.fillText('Shift dash · H hint (+3s) · P pause · M sound · R restart', card.cx, card.y + 454);
     const pulse = 0.75 + 0.25 * Math.sin(time * 4);
     ctx.globalAlpha = pulse;
     ctx.fillStyle = '#8ff0b3';
     ctx.font = '700 26px Georgia, serif';
-    ctx.fillText('Press ENTER or click to light the lantern', card.cx, card.y + 432);
+    ctx.fillText('Press ENTER or click to light the lantern', card.cx, card.y + 498);
   } else if (state.screen === 'won') {
-    const card = panelCard(ctx, 600, 430);
+    const card = panelCard(ctx, 620, 470);
     ctx.fillStyle = GOLD;
     ctx.font = '700 46px Georgia, serif';
-    ctx.fillText(`LEVEL ${state.level} CLEAR!`, card.cx, card.y + 72);
+    ctx.fillText(`LEVEL ${state.level} CLEAR!`, card.cx, card.y + 70);
     ctx.font = '44px Georgia, serif';
-    ctx.fillText('★'.repeat(state.rating) + '☆'.repeat(3 - state.rating), card.cx, card.y + 128);
+    ctx.fillText('★'.repeat(state.rating) + '☆'.repeat(3 - state.rating), card.cx, card.y + 124);
+    const medal = state.rating === 3 ? '🏅 Gold lantern — under par!'
+      : state.rating === 2 ? '🥈 Silver lantern' : '🥉 Bronze lantern';
+    ctx.fillStyle = '#ffd98a';
+    ctx.font = 'italic 21px Georgia, serif';
+    ctx.fillText(medal, card.cx, card.y + 160);
     ctx.fillStyle = CREAM;
     ctx.font = '22px Georgia, serif';
+    const best = state.best[state.level];
     const rows = [
       `Time  ${formatTime(state.time)}   (par ${formatTime(state.par)})`,
       `Steps  ${state.steps}      Stars  ${state.starsGot} / ${state.stars.length}`,
       `Map explored  ${Math.round((state.explored.size / (state.maze.cols * state.maze.rows)) * 100)}%`,
       `Score  ${state.score}`,
+      best ? `Best on level ${state.level}  ${formatTime(best.time)}${state.newBest ? '  — new best!' : ''}` : '',
     ];
-    rows.forEach((row, i) => ctx.fillText(row, card.cx, card.y + 182 + i * 38));
+    rows.forEach((row, i) => ctx.fillText(row, card.cx, card.y + 206 + i * 37));
     ctx.fillStyle = '#8ff0b3';
     ctx.font = '700 25px Georgia, serif';
-    ctx.fillText(`Press ENTER for level ${state.level + 1} — a bigger maze`, card.cx, card.y + 382);
+    ctx.fillText(`Press ENTER for level ${state.level + 1} — a bigger maze`, card.cx, card.y + 428);
   } else if (state.screen === 'lost') {
     const card = panelCard(ctx, 560, 360);
     ctx.fillStyle = '#ff7b8a';
